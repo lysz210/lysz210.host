@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vue-tsc && rsbuild build",
+    "build": "rsbuild build && vue-tsc",
     "dev": "rsbuild",
     "format": "prettier --write .",
     "lint": "rslint",
