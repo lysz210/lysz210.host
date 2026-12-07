@@ -1,36 +1,15 @@
-# Rsbuild  project
+# Lysz210 - Module Federation Host
 
-## Setup
+Main hub and Module Federation host shell for the **Lysz210** personal website ecosystem (**Lingyong Sun**).
 
-Install the dependencies:
+## Architecture & Deployment
 
-```bash
-pnpm install
-```
+- **Bundling:** Rsbuild with Module Federation (Host)
+- **Framework:** Vue 3 with Vue Router and `vue-i18n`
+- **Hosting:** Deployed to AWS S3
+- **Remote Orchestration:** Dynamically loads and mounts microfrontend remotes at runtime (such as `lysz210.cv` and `lysz210.profile`) to assemble views, shared localization, social links, and downloadable CV assets.
 
-## Get started
+## Core Responsibilities
 
-Start the dev server, and the app will be available at [http://localhost:3000](http://localhost:3000).
-
-```bash
-pnpm run dev
-```
-
-Build the app for production:
-
-```bash
-pnpm run build
-```
-
-Preview the production build locally:
-
-```bash
-pnpm run preview
-```
-
-## Learn more
-
-To learn more about Rsbuild, check out the following resources:
-
-- [Rsbuild documentation](https://rsbuild.rs) - explore Rsbuild features and APIs.
-- [Rsbuild GitHub repository](https://github.com/web-infra-dev/rsbuild) - your feedback and contributions are welcome!
+- **Application Shell:** Provides the persistent layout frame, including the sticky navigation header, `vue-i18n` locale switcher (`it` / `en`), social links, and footer.
+- **Routing & Internationalization:** Manages top-level navigation via `<RouterView />` and synchronizes active `vue-i18n` locale state across federated microfrontends.
