@@ -36,6 +36,16 @@
     </header>
     <main class="grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <RouterView />
+      <div class="fixed inset-x-0 bottom-10 pb-3 pointer-events-none z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-end">
+          <div class="flex flex-col gap-3 pointer-events-auto">
+            <CvDownloadBtn
+              :show-label="false"
+              class="bg-sky-800 text-white icon-lg rounded-full"
+            />
+          </div>
+        </div>
+      </div>
     </main>
     <!-- Footer -->
     <footer class="bg-white border-t border-gray-200 mt-auto">
@@ -57,6 +67,7 @@ import { SocialIcon } from 'profile/components/icons/socials';
 import { computed } from 'vue';
 import { ButtonGroup } from '@/components/ui/button-group';
 import { Button } from '@/components/ui/button';
+import CvDownloadBtn from 'cv/DownloadPdfBtn';
 import { FLAGS } from './lib/flags';
 import type { SupportedLocale } from './i18n';
 
