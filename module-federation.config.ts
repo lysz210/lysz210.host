@@ -11,7 +11,7 @@ export default function createHostMfConfig({
   cvManifestUrl: string;
 }): ModuleFederationOptions {
   return createModuleFederationConfig({
-    name: 'lysz210_cv',
+    name: 'lysz210_host',
     remotes: {
       profile: `lysz210_profile@${profileManifestUrl}`,
       cv: `lysz10_cv@${cvManifestUrl}`,
