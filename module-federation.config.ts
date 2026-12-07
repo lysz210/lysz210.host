@@ -17,6 +17,10 @@ export default function createHostMfConfig({
       cv: `lysz10_cv@${cvManifestUrl}`,
     },
     dts: {
+      generateTypes: {
+        compilerInstance: 'vue-tsc',
+        abortOnError: false,
+      },
       consumeTypes: {
         deleteTypesFolder: true,
         maxRetries: 3,

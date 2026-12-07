@@ -10,30 +10,38 @@ permissions:
   id-token: write
   contents: read
 
+env:
+  REMOTE_NAME: host
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      build-status: ${{ job.status }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: '24.x'
-          cache: 'npm'
-
-      - name: Install dependencies and Build
+          node-version: '26.x'
+          cache: 'pnpm'
+      - name: Lint and Build
+        env:
+          PUBLIC_BASE_PATH: ${{ vars.MF_REMOTES_PATH_PREFIX }}/${{ env.REMOTE_NAME }}/
+          MF_PROFILE_REMOTE_URL: ${{ vars.WEBSITE_BASE_URL }}${{ vars.MF_REMOTES_PATH_PREFIX }}/profile
+          MF_CV_REMOTE_URL: ${{ vars.WEBSITE_BASE_URL }}${{ vars.MF_REMOTES_PATH_PREFIX }}/cv
         run: |
-          npm ci
-          npm run generate
+          pnpm run lint
+          pnpm run build
+
       - name: Upload Build Artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: build-output
-          path: .output/public/
+          path: dist/
           retention-days: 1
   deploy:
     needs: build
@@ -41,23 +49,24 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - name: Download Build Artifact
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: build-output
-          path: .output/public
+          path: dist
+
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v5
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-          role-session-name: GitHubActionsDeploy
+          role-session-name: GitHubActionsProfileDeploy
 
       - name: Deploy to S3
         run: |
-          aws s3 sync .output/public s3://${{ vars.S3_BUCKET_NAME }} --delete --region ${{ vars.AWS_REGION }}
+          aws s3 sync dist s3://${{ vars.S3_BUCKET_NAME }} --delete --region ${{ vars.AWS_REGION }}
 
       - name: Invalidate CloudFront Cache
         run: |
           aws cloudfront create-invalidation \
             --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }} \
-            --paths "/*.html" "/**//*.html"
+            --paths "/*"
