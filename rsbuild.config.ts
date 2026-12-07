@@ -4,8 +4,6 @@ import { pluginTailwindcss } from '@rsbuild/plugin-tailwindcss';
 import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 import createHostMfConfig from './module-federation.config';
 
-const SERVER_PORT = process.env.SERVER_PORT || '3000';
-
 function ensureEnv(envKey: string): string {
   const envValue = process.env[envKey]?.trim();
   if (!envValue) {
