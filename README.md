@@ -1,25 +1,36 @@
-# lysz210.host 🚀
+# Rsbuild project
 
-Questo repository ospita l'applicazione principale per **lysz210.me**. L'infrastruttura è completamente gestita come codice (IaC) e il deploy è automatizzato tramite una pipeline CI/CD.
+## Setup
 
-## 🏗️ Architettura Stack
-Il progetto utilizza un'architettura serverless su AWS per garantire massime prestazioni e costi minimi:
+Install the dependencies:
 
-* **Hosting:** Amazon S3 (Static Website Hosting).
-* **CDN:** Amazon CloudFront (per la distribuzione globale e HTTPS).
-* **DNS:** Amazon Route 53.
-* **Infrastructure as Code:** Terraform (HCP Terraform).
-* **CI/CD:** GitHub Actions.
+```bash
+pnpm install
+```
 
+## Get started
 
+Start the dev server, and the app will be available at [http://localhost:3000](http://localhost:3000).
 
-## 🛠️ Tecnologie Utilizzate
-* **Node.js v24.x** (Runtime per la generazione degli asset)
-* **Terraform** (Gestione infrastruttura)
-* **OIDC (OpenID Connect)** (Autenticazione sicura tra GitHub e AWS senza chiavi statiche)
+```bash
+pnpm run dev
+```
 
-## 🚀 Pipeline di Deploy
-Il deploy avviene automaticamente tramite GitHub Actions. La logica dei branch è la seguente:
+Build the app for production:
 
-1.  **develop (Default):** Branch di sviluppo. Ogni push su questo branch attiva il build per testare l'integrità del codice.
-2.  **main:** Branch di produzione. Ogni merge su `main` attiva il deploy automatico sul bucket S3 e l'invalidazione della cache di CloudFront (solo per i file `.html`).
+```bash
+pnpm run build
+```
+
+Preview the production build locally:
+
+```bash
+pnpm run preview
+```
+
+## Learn more
+
+To learn more about Rsbuild, check out the following resources:
+
+- [Rsbuild documentation](https://rsbuild.rs) - explore Rsbuild features and APIs.
+- [Rsbuild GitHub repository](https://github.com/web-infra-dev/rsbuild) - your feedback and contributions are welcome!

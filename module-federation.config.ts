@@ -1,0 +1,34 @@
+import {
+  createModuleFederationConfig,
+  ModuleFederationOptions,
+} from '@module-federation/rsbuild-plugin';
+
+export default function createHostMfConfig({
+  profileManifestUrl,
+  cvManifestUrl,
+}: {
+  profileManifestUrl: string;
+  cvManifestUrl: string;
+}): ModuleFederationOptions {
+  return createModuleFederationConfig({
+    name: 'lysz210_cv',
+    remotes: {
+      profile: `lysz210_profile@${profileManifestUrl}`,
+      cv: `lysz10_cv@${cvManifestUrl}`,
+    },
+    dts: {
+      consumeTypes: {
+        deleteTypesFolder: true,
+        maxRetries: 3,
+        typesOnBuild: true,
+      },
+    },
+    shared: [
+      'cn',
+      {
+        vue: { singleton: true },
+        'vue-i18n': { singleton: true },
+      },
+    ],
+  });
+}
